@@ -981,3 +981,31 @@ preparation tests, plus 59 World tests. World type checking, production build an
 frozen-lockfile installation pass. The build reports its existing large-chunk
 warning. No additional corpus replay was run for this packaging-only upgrade.
 The earlier final-source corpus limitation and performance conclusions still apply.
+
+## Noclip v104 integration and point-view rebuild, 2026-11-12
+
+Atlos upgraded its maintained archive and patches to upstream
+`aa23f0a670875d08f782ef9ba939a1940ee3c2c1` / protocol 104. Ganglia remains
+`0.1.0-alpha.77`; no solver source or package changed. Offline point framing now
+retains moving-platform buffers and applies their initial path pose to copied
+instance rows. The floor-hole fixture previously rejected any complete route;
+alpha.77 legitimately jumps across that gap. The corrected test still requires
+unsupported-placement diagnostics and verifies that every accepted box lies
+wholly on a valid floor instead of asserting route failure.
+
+The bake exposed a separate cache-binding defect: offline framing used completed
+progression alone, while World uses `openTraversalPicks`, including open doors and
+enabled activations. Offline export and its validator now use the same indexed
+profile. In the browser, point `22800280015` previously rejected its baked key and
+recomputed a pose; the corrected profile accepts the key and exact baked pose.
+That single pilot is a functional check, not a solver performance benchmark.
+
+All seven maps were repacked and their companion/navigation metadata regenerated.
+Release `69123ea28d68315a` passes `oem-check`: 594 archives, 11,396 points and
+11,396 bound views, with 294 context-only fallback views that do not confirm target
+visibility. Final semantic source passes 977 generated-source tests on Node 26,
+59 World tests, six preparation/route-server tests and World type checking.
+The World production build passes with its existing chunk-size advisory; lint
+passes with warnings. Retained physical-route assets and point positions were
+not regenerated, and no solver corpus replay or new route-performance claim is
+made. Existing physical results keep their recorded geometry/model bindings.
