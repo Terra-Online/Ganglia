@@ -1,7 +1,7 @@
 # Ganglia
 
-See the [contribution and development guide](docs/contributing.md) for the Atlos/noclip
-setup and the local 5199, 5173 detail and 5176 World workflow.
+See the [contribution and development guide](docs/contributing.md) for current
+Atlos development and the historical setup for this standalone package.
 
 **License notice:** current project-owned releases use the custom [Ganglia Source-Available
 License](LICENSE), which excludes zmdmap.com, fz.wiki and the related operators and projects
@@ -74,18 +74,19 @@ a route, not that the game destination is absolutely unreachable.
 
 Run `npm pack` (which runs the tests) for an installable archive. The package includes modules,
 declarations and the repository's license, never game assets. Registry publication
-is separate. Atlos consumes this archive as a package dependency. Runtime player-state
-integration, complete player navigation coverage and in-game traversal validation remain
-outstanding; this is an alpha implementation.
+is separate. Runtime player-state integration, complete player navigation coverage
+and in-game traversal validation remain outstanding in this alpha package.
 
 ## Workspace ownership
 
-Since 2026-11-08, this repository owns only the `@opendfieldmap/ganglia` algorithm package.
+This repository contains the standalone `@opendfieldmap/ganglia` package.
+Active solver development takes place in the
+[Atlos workspace on `feat/ganglia`](https://github.com/Terra-Online/Atlos/tree/feat/ganglia/talos/packages/ganglia).
 Atlos owns World UI, the local game-data adapters and the noclip integration inputs in
 `talos/integrations/noclip`. Its `.cache/noclip` is generated from the current pinned upstream
 archive and extension patches; it is not an editable source checkout. Update those patches when
-changing extraction or renderer integration, then regenerate and validate the cache. Keep only the
-current package artifact in Atlos. The standalone noclip `trunk` mirrors upstream exactly and must
+changing extraction or renderer integration, then regenerate and validate the cache.
+The standalone noclip `trunk` mirrors upstream exactly and must
 not receive local navigation or OEM commits. There are no repack or filters work directories;
 `feat/filters` remains a branch for potential upstream work. Retained raw data and route results
 stay in the existing local data directories and are not duplicated or recomputed by this migration.

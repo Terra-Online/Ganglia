@@ -7,27 +7,42 @@ modified-version network source requirements. Contributions
 must be yours to license and submitted under the current project license;
 third-party material must retain its own notices.
 
-Ganglia owns the route-planning algorithms. Atlos owns the World UI, game-data
-adapters and the patched noclip integration. You can develop the algorithm with
-Node alone; reproducing real point queries also requires matching local game data
-and the three services below.
+## Current Atlos development
 
-## Repositories and tools
+For solver changes, branch from [`feat/ganglia`](https://github.com/Terra-Online/Atlos/tree/feat/ganglia/talos/packages/ganglia)
+in Atlos and edit `talos/packages/ganglia`. Target `feat/ganglia` with the first
+pull request. In a stack, target the preceding branch with each subsequent PR.
+Follow the [package rules](https://github.com/Terra-Online/Atlos/blob/feat/ganglia/talos/packages/ganglia/AGENTS.md)
+for validation and benchmark comparisons.
+
+World and the extractor both use the local pnpm workspace package. Target Atlos
+`main` for World UI and noclip integration changes. Follow the
+[World development guide](https://github.com/Terra-Online/Atlos/blob/main/talos/docs/world-development.md)
+for setup and the [noclip workflow](https://github.com/Terra-Online/Atlos/blob/main/talos/integrations/noclip/README.md)
+for the pinned archive and patches.
+
+## Standalone Ganglia and historical Atlos setup
+
+This repository contains the standalone `0.1.0-alpha.77` package. To reproduce
+its integration, use a separate checkout of Atlos at `7ab35784`. The commands
+below apply only to that snapshot, which used a packaged dependency and the
+older noclip CLI layout.
+
+### Repositories and tools
 
 | Repository | Required branch or source | Purpose |
 | --- | --- | --- |
-| [Terra-Online/Ganglia](https://github.com/Terra-Online/Ganglia) | `main` | Algorithm package and tests |
-| [Terra-Online/Atlos](https://github.com/Terra-Online/Atlos/tree/feat/3d-preview) | `feat/3d-preview` | Map detail entry, World, extraction patches and route jobs |
+| [Terra-Online/Ganglia](https://github.com/Terra-Online/Ganglia) | `main` | Standalone package and tests |
+| [Terra-Online/Atlos](https://github.com/Terra-Online/Atlos/tree/7ab357844e64bb218399abc94378985a04ddde63) | `7ab35784` | Map detail entry, World, extraction patches and route jobs |
 | [mary-ext/endfield-noclip](https://github.com/mary-ext/endfield-noclip) | `trunk`, for upstream reference | Original extractor/viewer; the personal fork is [cirisus/endfield-noclip](https://github.com/cirisus/endfield-noclip) |
 | [An1X3R/Endfield-map-extractor](https://github.com/An1X3R/Endfield-map-extractor) | Local source checkout | Supported VFS-key import source |
 | [Escartem/AnimeStudio](https://github.com/Escartem/AnimeStudio) | Local source checkout | Supported bundle-key import source |
 
-The historical noclip `feat/3d-preview` branch is not the current integration
-source. Atlos pins an upstream archive in `talos/integrations/noclip/source.json`
+Atlos pins an upstream archive in `talos/integrations/noclip/source.json`
 and applies the patches listed there into `talos/.cache/noclip`. Work on extraction
 or renderer extensions through those committed patches. Generated cache source
 is not an independent checkout. Read Atlos's
-[integration instructions](https://github.com/Terra-Online/Atlos/blob/feat/3d-preview/talos/integrations/noclip/README.md)
+[integration instructions](https://github.com/Terra-Online/Atlos/blob/7ab357844e64bb218399abc94378985a04ddde63/talos/integrations/noclip/README.md)
 before updating it. Do not fast-forward to a new upstream package format merely
 to start development; the pinned renderer and local exports must agree.
 
@@ -53,13 +68,13 @@ mkdir -p "$DATA/packages" "$DATA/releases" "$DATA/routing"
 
 Keep game files, keys, local configs, download manifests and exports outside Git.
 
-## Prepare the client files and extraction keys
+### Prepare the client files and extraction keys
 
 Our local packing workflow fetched missing `.chk` files **directly from the
 official CDN's split client ZIP using HTTP Range requests**. EndfieldStudio was
 not the CHK downloader. The maintained helper now lives in Atlos at
 `talos/scripts/noclip-download.py`; read its
-[download instructions](https://github.com/Terra-Online/Atlos/blob/feat/3d-preview/talos/scripts/noclip-download.md).
+[download instructions](https://github.com/Terra-Online/Atlos/blob/7ab357844e64bb218399abc94378985a04ddde63/talos/scripts/noclip-download.md).
 
 Its prerequisite is a local launcher response for the **same PC client build**,
 containing `proxy_rsps[0].get_latest_game_rsp.pkg.packs` with each part's `url` and
@@ -117,7 +132,7 @@ than arbitrary exported JSON. Clone the key-source repositories above (or use
 your already compatible checkouts). There is no .NET, Blender, Python-package or
 EndfieldStudio GUI build prerequisite for noclip's own extraction path.
 
-## Prepare Atlos and noclip
+### Prepare Atlos and noclip
 
 ```sh
 cd "$TALOS"
@@ -152,7 +167,7 @@ from those local source checkouts, and validates it before saving the private
 config. Resolve missing-key, missing-file and build errors before proceeding.
 The generated noclip `docs/extraction.md` describes the precise contracts.
 
-## Export scene packages, a catalog and route inputs
+### Export scene packages, a catalog and route inputs
 
 Use the generated patched CLI, not the standalone upstream CLI: OEM and player
 routing commands are Atlos extensions. All seven complete scenes are needed for
@@ -221,7 +236,7 @@ camera precomputation are not prerequisites for first startup. The generated
 `docs/navigation.md` and Atlos's `apps/world/docs/route-inspection.md` describe
 those optional workflows and the current route assumptions.
 
-## Start 5199, 5173 and 5176
+### Start 5199, 5173 and 5176
 
 Use two terminals, with the path variables above available in both. First start
 the patched noclip viewer and package/release service on **5199**:
@@ -277,7 +292,7 @@ routes fail, check the routing filenames, matching build identities and private
 config before changing the solver. Restart both Atlos dev processes after
 replacing the catalog, route exports, movement settings or Ganglia dependency.
 
-## Develop and validate
+### Develop and validate
 
 ```sh
 cd "$GANGLIA"
@@ -286,12 +301,9 @@ npm test
 npm pack
 ```
 
-`npm pack` runs the tests and produces a versioned tarball. Atlos consumes that
-artifact, not your live Ganglia source directory. For integration changes, copy
-the new archive into `talos/vendor/ganglia`, update the World dependency and the
-extractor dependency in the owned `integrations/noclip/extractor.patch`, regenerate
-noclip, then update/install the pnpm lockfile. Keep the current artifact and remove
-replaced ones after validation. Avoid editing only the generated package manifest.
+`npm pack` runs the tests and produces a standalone tarball. Atlos `7ab35784`
+already includes the alpha.77 archive in `talos/vendor/ganglia`. Current Atlos
+development uses the workspace package directly.
 
 Run the checks appropriate to the changed boundary:
 
